@@ -7,6 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './app.css',
 })
 export class App {
-  readonly message = 'Hello, World!';
+  readonly message = 'Welcome to AI Angular Coding from OPENCODE (OpenAI';
   readonly subtitle = 'Welcome to your Angular app.';
 }
