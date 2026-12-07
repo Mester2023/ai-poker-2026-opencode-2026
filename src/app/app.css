@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.hello {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hello h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1976d2;
+}
+
+.hello p {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #555;
+}
