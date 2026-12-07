@@ -1,4 +1,25 @@
-<main class="hello">
-  <h1>{{ message }}</h1>
-  <p>{{ subtitle }}</p>
+<main class="calculator" role="application" aria-label="Calculator">
+  <section class="panel">
+    <div class="display" aria-live="polite">
+      <span class="display-value" [class.display-value--error]="errored()">{{ display() }}</span>
+    </div>
+
+    <div class="keypad" aria-label="Keypad">
+      @for (key of keys; track key.label) {
+        <button
+          type="button"
+          class="key"
+          [class.key--fn]="key.kind === 'fn'"
+          [class.key--op]="key.kind === 'op'"
+          [class.key--eq]="key.kind === 'eq'"
+          [class.key--wide]="key.span"
+          [class.key--active]="key.kind === 'op' && pendingOperator() === key.value"
+          [attr.aria-label]="key.label"
+          (click)="press(key.value)"
+        >
+          {{ key.label }}
+        </button>
+      }
+    </div>
+  </section>
 </main>
