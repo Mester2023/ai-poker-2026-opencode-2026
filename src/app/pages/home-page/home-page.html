@@ -1,0 +1,56 @@
+<section class="home">
+  <div class="hero">
+    <p class="eyebrow">Texas Hold'em · Play money</p>
+    <h1>Take a seat at the felt.</h1>
+    <p class="lede">
+      A complete heads-up or multi-way Hold'em table with 1–8 AI opponents. Blinds, side pots,
+      min-raises and showdowns are all handled by a deterministic engine — refresh at any time and
+      your hand is still waiting for you.
+    </p>
+
+    @if (savedSummary(); as saved) {
+      <div class="resume-card">
+        <span class="resume-card__pill">Saved game</span>
+        <div class="resume-card__body">
+          <h2>Continue your session</h2>
+          <p>
+            {{ saved.name }} · Hand #{{ saved.hand }} · {{ saved.phase }} · {{ saved.stack.toLocaleString('en-US') }}
+            chips
+          </p>
+        </div>
+        <div class="resume-card__actions">
+          <button type="button" class="cta cta--primary" (click)="resumeGame()">Resume game</button>
+          <a class="cta" routerLink="/setup">Start a new game</a>
+        </div>
+      </div>
+    } @else {
+      <div class="actions">
+        <a class="cta cta--primary" routerLink="/setup">Start a new game</a>
+        <a class="cta" routerLink="/rules">Read the rules</a>
+      </div>
+    }
+
+    <ul class="features">
+      <li>
+        <span class="features__icon" aria-hidden="true">♠</span>
+        <strong>Full rules engine</strong>
+        <span>Blinds, burn cards, min-raise enforcement and heads-up order.</span>
+      </li>
+      <li>
+        <span class="features__icon" aria-hidden="true">♦</span>
+        <strong>Side pots done right</strong>
+        <span>All-ins are capped into main and side pots with split-pot support.</span>
+      </li>
+      <li>
+        <span class="features__icon" aria-hidden="true">♣</span>
+        <strong>AI opponents</strong>
+        <span>Bots pick from legal moves via a server-side AI layer with a safe fallback.</span>
+      </li>
+      <li>
+        <span class="features__icon" aria-hidden="true">♥</span>
+        <strong>Refresh-safe</strong>
+        <span>Every transition is snapshotted to this tab's session storage.</span>
+      </li>
+    </ul>
+  </div>
+</section>

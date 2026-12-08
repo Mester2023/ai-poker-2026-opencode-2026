@@ -1,0 +1,20 @@
+<section class="history" aria-labelledby="history-heading">
+  <header class="history__head">
+    <h2 id="history-heading">Hand history</h2>
+    <span class="history__hint">newest first</span>
+  </header>
+
+  @if (visible().length === 0) {
+    <p class="history__empty">No actions yet.</p>
+  } @else {
+    <ol class="history__list">
+      @for (entry of visible(); track $index) {
+        @if (entry.startsWith('---')) {
+          <li class="history__round">{{ entry }}</li>
+        } @else {
+          <li>{{ entry }}</li>
+        }
+      }
+    </ol>
+  }
+</section>

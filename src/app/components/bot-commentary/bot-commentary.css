@@ -1,0 +1,21 @@
+.commentary {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.7rem;
+  background: rgba(231, 198, 107, 0.08);
+  border: 1px solid rgba(231, 198, 107, 0.2);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.commentary__icon {
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.commentary p {
+  margin: 0;
+}

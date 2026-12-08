@@ -1,0 +1,23 @@
+@if (awards().length > 0) {
+  <section class="showdown" aria-labelledby="showdown-heading">
+    <header class="showdown__head">
+      <h2 id="showdown-heading">Showdown</h2>
+      <span class="showdown__tag">Hand complete</span>
+    </header>
+
+    <ul class="showdown__list">
+      @for (award of awards(); track $index) {
+        <li class="showdown__row">
+          <span class="showdown__who">{{ award.name }}</span>
+          <span class="showdown__amount">+{{ chips(award.amount) }}</span>
+          <span class="showdown__desc">{{ award.handDescription || 'Uncontested pot' }}</span>
+          <span class="showdown__pot">{{ award.potKind }}</span>
+        </li>
+      }
+    </ul>
+
+    <button type="button" class="showdown__next" [disabled]="!canStartNext()" (click)="nextHand.emit()">
+      Deal next hand
+    </button>
+  </section>
+}

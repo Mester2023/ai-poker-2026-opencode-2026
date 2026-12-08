@@ -1,0 +1,19 @@
+.community {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.3rem, 1vw, 0.55rem);
+  padding: 0.5rem 0.35rem;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+}
+
+@media (max-width: 420px) {
+  .community {
+    gap: 0.28rem;
+  }
+
+  .community app-card {
+    transform: scale(0.9);
+    transform-origin: center;
+  }
+}

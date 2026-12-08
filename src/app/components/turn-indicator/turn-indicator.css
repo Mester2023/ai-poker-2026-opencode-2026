@@ -1,0 +1,63 @@
+.turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.turn__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--muted);
+  flex: 0 0 auto;
+}
+
+.turn--human {
+  color: #0b241a;
+  background: linear-gradient(160deg, #f4e3a4, #d9b75f);
+  border-color: rgba(231, 198, 107, 0.7);
+}
+
+.turn--human .turn__dot {
+  background: #0b241a;
+  animation: turn-blink 1.2s ease-in-out infinite;
+}
+
+.turn--bot {
+  color: var(--gold);
+  background: rgba(231, 198, 107, 0.12);
+  border-color: rgba(231, 198, 107, 0.35);
+}
+
+.turn--bot .turn__dot {
+  background: var(--gold);
+  animation: turn-blink 1.4s ease-in-out infinite;
+}
+
+.turn--complete {
+  color: var(--success);
+  background: rgba(88, 211, 155, 0.12);
+  border-color: rgba(88, 211, 155, 0.35);
+}
+
+.turn--complete .turn__dot {
+  background: var(--success);
+}
+
+@keyframes turn-blink {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,30 @@
+<article class="rules">
+  <header class="rules__head">
+    <p class="eyebrow">How to play</p>
+    <h1>Texas Hold'em rules</h1>
+    <p class="lede">
+      The short version of the table rules used by this game. The engine follows these rules exactly,
+      including side pots, minimum raises and heads-up action order.
+    </p>
+    <div class="rules__actions">
+      <a class="cta cta--primary" routerLink="/setup">Start a game</a>
+      <a class="cta" routerLink="/">Back home</a>
+    </div>
+  </header>
+
+  <div class="rules__grid">
+    @for (section of sections; track section.title; let index = $index) {
+      <section class="rules__section">
+        <h2><span class="rules__num">{{ index + 1 }}</span>{{ section.title }}</h2>
+        @if (section.intro) {
+          <p class="rules__intro">{{ section.intro }}</p>
+        }
+        <ul>
+          @for (item of section.items; track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</article>

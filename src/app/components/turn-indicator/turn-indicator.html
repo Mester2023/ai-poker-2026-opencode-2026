@@ -1,0 +1,4 @@
+<div class="turn" [class.turn--human]="tone() === 'human'" [class.turn--bot]="tone() === 'bot'" [class.turn--complete]="tone() === 'complete'" role="status" aria-live="polite">
+  <span class="turn__dot" aria-hidden="true"></span>
+  <span class="turn__text">{{ message() }}</span>
+</div>

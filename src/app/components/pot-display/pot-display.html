@@ -1,0 +1,21 @@
+<div class="pot" aria-label="Total pot">
+  <span class="pot__label">Pot</span>
+  <span class="pot__amount">{{ chips(total()) }}</span>
+
+  @if (showBreakdown() && pots().length > 0) {
+    <ul class="pot__breakdown">
+      @for (pot of pots(); track $index) {
+        <li>
+          <span>{{ pot.kind === 'main' ? 'Main' : 'Side' }}</span>
+          <strong>{{ chips(pot.amount) }}</strong>
+        </li>
+      }
+      @if (inRound() > 0) {
+        <li class="pot__pending">
+          <span>This round</span>
+          <strong>{{ chips(inRound()) }}</strong>
+        </li>
+      }
+    </ul>
+  }
+</div>

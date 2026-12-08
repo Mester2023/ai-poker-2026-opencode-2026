@@ -1,0 +1,27 @@
+@if (faceDown() && card()) {
+  <div class="card card--back" [class.card--sm]="size() === 'sm'" role="img" aria-label="Face-down card">
+    <span class="back-field"></span>
+  </div>
+} @else if (card()) {
+  <div
+    class="card"
+    [class.card--sm]="size() === 'sm'"
+    [class.card--red]="isRed()"
+    role="img"
+    [attr.aria-label]="ariaLabel()"
+  >
+    <span class="corner">
+      <span class="rank">{{ rankLabel() }}</span>
+      <span class="suit">{{ suitSymbol() }}</span>
+    </span>
+    <span class="pip" aria-hidden="true">{{ suitSymbol() }}</span>
+    <span class="corner corner--br" aria-hidden="true">
+      <span class="rank">{{ rankLabel() }}</span>
+      <span class="suit">{{ suitSymbol() }}</span>
+    </span>
+  </div>
+} @else {
+  <div class="card card--empty" [class.card--sm]="size() === 'sm'" aria-hidden="true">
+    <span class="empty-dot"></span>
+  </div>
+}

@@ -1,0 +1,126 @@
+.table-stage {
+  position: relative;
+  min-height: 540px;
+  isolation: isolate;
+}
+
+.felt {
+  position: absolute;
+  inset: 86px 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50% / 46%;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(39, 137, 96, 0.75), transparent 62%),
+    radial-gradient(ellipse at center, #176a48 0%, #0c402c 68%, #072d1e 100%);
+  border: 10px solid #2b1a10;
+  box-shadow:
+    0 0 0 2px rgba(231, 198, 107, 0.38),
+    0 28px 60px rgba(0, 0, 0, 0.48),
+    inset 0 0 60px rgba(0, 0, 0, 0.4),
+    inset 0 2px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.felt::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: inherit;
+  border: 1px dashed rgba(231, 198, 107, 0.26);
+  pointer-events: none;
+}
+
+.felt__center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.felt__phase {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(236, 244, 239, 0.64);
+}
+
+.felt__brand {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(0.9rem, 1.8vw, 1.3rem);
+  letter-spacing: 0.5em;
+  color: rgba(231, 198, 107, 0.16);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.seat-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.seat-slot {
+  position: absolute;
+  width: 164px;
+  transform: translate(-50%, -50%);
+}
+
+.seat-slot app-player-seat {
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .table-stage {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .felt {
+    position: relative;
+    inset: auto;
+    min-height: 250px;
+    border-width: 6px;
+    border-radius: 1.6rem;
+    padding: 0.75rem;
+  }
+
+  .felt__center {
+    gap: 0.35rem;
+    padding: 0.75rem 0.35rem;
+  }
+
+  .felt__brand {
+    display: none;
+  }
+
+  .seat-layer {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .seat-slot {
+    position: static;
+    width: auto;
+    transform: none;
+  }
+
+  .seat-slot:first-child {
+    order: 99;
+  }
+}

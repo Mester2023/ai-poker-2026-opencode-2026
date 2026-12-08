@@ -1,0 +1,5 @@
+<div class="community" aria-label="Community cards">
+  @for (slot of slots; track slot) {
+    <app-card [card]="cards()[slot] ?? null" />
+  }
+</div>

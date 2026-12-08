@@ -1,0 +1,26 @@
+<section class="table-stage" [attr.aria-label]="'Poker table, hand ' + state().handNumber">
+  <div class="felt">
+    <div class="felt__center">
+      <app-pot-display [pots]="state().pots" [total]="totalPot()" />
+      <app-community-cards [cards]="state().communityCards" />
+      <p class="felt__phase">{{ phaseLabel() }}</p>
+    </div>
+    <span class="felt__brand" aria-hidden="true">RIVERSTONE</span>
+  </div>
+
+  <div class="seat-layer">
+    @for (seat of seats(); track seat.player.id) {
+      <div class="seat-slot" [style.left.%]="seat.left" [style.top.%]="seat.top">
+        <app-player-seat
+          [player]="seat.player"
+          [isActive]="seat.isActive"
+          [isDealer]="seat.isDealer"
+          [isSmallBlind]="seat.isSmallBlind"
+          [isBigBlind]="seat.isBigBlind"
+          [revealCards]="seat.revealCards"
+          [isWinner]="seat.isWinner"
+        />
+      </div>
+    }
+  </div>
+</section>

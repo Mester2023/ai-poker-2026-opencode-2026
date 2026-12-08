@@ -1,0 +1,59 @@
+<section class="controls" [class.controls--disabled]="disabled()" aria-label="Available actions">
+  <div class="controls__buttons">
+    @if (has('fold')) {
+      <button type="button" class="btn btn--danger" [disabled]="disabled()" (click)="emitSimple('fold')">Fold</button>
+    }
+    @if (has('check')) {
+      <button type="button" class="btn" [disabled]="disabled()" (click)="emitSimple('check')">Check</button>
+    }
+    @if (callAction(); as call) {
+      <button type="button" class="btn" [disabled]="disabled()" (click)="emitCall()">
+        Call {{ chips(call.minAmount ?? 0) }}
+      </button>
+    }
+    @if (has('all-in')) {
+      <button type="button" class="btn btn--allin" [disabled]="disabled()" (click)="emitSimple('all-in')">
+        All-in {{ chips(allInAction()?.maxAmount ?? 0) }}
+      </button>
+    }
+  </div>
+
+  @if (wager(); as wagerRule) {
+    <div class="wager">
+      <label class="wager__label" for="wager-amount">{{ wagerLabel() }}</label>
+
+      <input
+        id="wager-amount"
+        class="wager__number"
+        type="number"
+        inputmode="numeric"
+        step="1"
+        [min]="minAmount()"
+        [max]="maxAmount()"
+        [value]="wagerAmount()"
+        [disabled]="disabled()"
+        (input)="onAmountInput($event)"
+      />
+
+      <input
+        class="wager__slider"
+        type="range"
+        step="1"
+        [min]="minAmount()"
+        [max]="maxAmount()"
+        [value]="wagerAmount()"
+        [disabled]="sliderDisabled()"
+        aria-label="Wager amount"
+        (input)="onAmountInput($event)"
+      />
+
+      <span class="wager__range">{{ chips(minAmount()) }} – {{ chips(maxAmount()) }}</span>
+
+      <button type="button" class="btn btn--primary" [disabled]="disabled()" (click)="emitWager()">
+        {{ wagerLabel() }} {{ chips(wagerAmount()) }}
+      </button>
+    </div>
+  } @else if (!has('fold') && !has('check') && !callAction() && !has('all-in')) {
+    <p class="controls__idle">Waiting for the next action.</p>
+  }
+</section>

@@ -1,0 +1,97 @@
+<section class="setup">
+  <header class="setup__head">
+    <p class="eyebrow">New game</p>
+    <h1>Set the table</h1>
+    <p class="lede">
+      Choose your name, how many AI opponents to seat, and the stakes. Everyone starts with the same
+      stack. Blinds are fixed for the session.
+    </p>
+  </header>
+
+  @if (error(); as message) {
+    <div class="alert" role="alert">{{ message }}</div>
+  }
+
+  <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field field--wide">
+      <label for="playerName">Your name</label>
+      <input
+        id="playerName"
+        type="text"
+        formControlName="playerName"
+        autocomplete="nickname"
+        maxlength="20"
+        placeholder="Player"
+      />
+      @if (showError('playerName')) {
+        @if (form.controls.playerName.hasError('required') || form.controls.playerName.hasError('blank')) {
+          <p class="field__error">Enter a name to sit down.</p>
+        } @else if (form.controls.playerName.hasError('maxlength')) {
+          <p class="field__error">Keep it to 20 characters or fewer.</p>
+        }
+      }
+    </div>
+
+    <div class="field">
+      <label for="botCount">AI opponents</label>
+      <input id="botCount" type="number" formControlName="botCount" min="1" max="8" step="1" inputmode="numeric" />
+      <p class="field__hint">1–8 bots (2–9 players total).</p>
+      @if (showError('botCount')) {
+        <p class="field__error">Choose a whole number from 1 to 8.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="startingStack">Starting stack</label>
+      <input
+        id="startingStack"
+        type="number"
+        formControlName="startingStack"
+        min="1"
+        step="1"
+        inputmode="numeric"
+      />
+      <p class="field__hint">Chips per player.</p>
+      @if (showError('startingStack')) {
+        <p class="field__error">Enter a positive whole number of chips.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="smallBlind">Small blind</label>
+      <input id="smallBlind" type="number" formControlName="smallBlind" min="1" step="1" inputmode="numeric" />
+      @if (showError('smallBlind')) {
+        <p class="field__error">Enter a positive whole number.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="bigBlind">Big blind</label>
+      <input id="bigBlind" type="number" formControlName="bigBlind" min="1" step="1" inputmode="numeric" />
+      @if (showError('bigBlind')) {
+        <p class="field__error">Enter a positive whole number.</p>
+      }
+    </div>
+
+    @if (showTableError()) {
+      <p class="field__error field__error--wide" role="alert">
+        {{ form.getError('tableLimits') }}
+      </p>
+    }
+
+    <div class="card__actions">
+      <button type="submit" class="cta cta--primary">Deal me in</button>
+      <a class="cta" routerLink="/">Cancel</a>
+    </div>
+  </form>
+
+  <aside class="tips">
+    <h2>Quick guide</h2>
+    <ul>
+      <li>Pre-flop action starts left of the big blind.</li>
+      <li>Heads-up: the dealer posts the small blind and acts first pre-flop.</li>
+      <li>A raise must be at least the size of the previous bet or raise.</li>
+      <li>All-in players stay in for the pots they are eligible for.</li>
+    </ul>
+  </aside>
+</section>

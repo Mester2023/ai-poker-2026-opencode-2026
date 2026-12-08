@@ -1,0 +1,96 @@
+<main class="table-page">
+  @if (store.error(); as message) {
+    <div class="alert" role="alert">
+      <span>{{ message }}</span>
+      <button type="button" class="alert__close" (click)="dismissErrors()" aria-label="Dismiss error">✕</button>
+    </div>
+  }
+  @if (bots.error(); as message) {
+    <div class="alert alert--soft" role="alert">
+      <span>{{ message }}</span>
+      <button type="button" class="alert__close" (click)="dismissErrors()" aria-label="Dismiss error">✕</button>
+    </div>
+  }
+
+  @if (game(); as state) {
+    <header class="game-head">
+      <div class="game-head__title">
+        <p class="eyebrow">{{ store.humanPlayer()?.name ?? 'Player' }} · Hand #{{ state.handNumber }}</p>
+        <h1>Table</h1>
+        <p class="meta">
+          {{ state.players.length }} players · Blinds {{ state.smallBlind }}/{{ state.bigBlind }} ·
+          {{ phaseLabel() }}
+        </p>
+      </div>
+      <app-turn-indicator
+        [activePlayer]="store.activePlayer()"
+        [status]="state.status"
+        [isHumanTurn]="store.isHumanTurn()"
+        [pending]="store.botActionPending()"
+      />
+    </header>
+
+    <div class="layout">
+      <section class="main-col" aria-label="Poker table">
+        <app-poker-table [state]="state" />
+
+        <app-bot-commentary [text]="bots.commentary()" />
+
+        @if (state.status === 'playing') {
+          <app-action-controls
+            [playerId]="humanId()"
+            [legalActions]="actionsEnabled() ? store.legalActions() : []"
+            [disabled]="!actionsEnabled()"
+            (action)="onHumanAction($event)"
+          />
+        }
+
+        <app-showdown-panel
+          [winners]="state.winners"
+          [players]="state.players"
+          [canStartNext]="store.canStartNextHand()"
+          (nextHand)="nextHand()"
+        />
+
+        @if (store.canStartNextHand() && !state.winners?.length) {
+          <button type="button" class="next-hand" (click)="nextHand()">Deal next hand</button>
+        }
+
+        @if (state.status === 'hand-complete' && !store.canStartNextHand()) {
+          <div class="game-over" role="status">
+            <p>The table is out of chips — fewer than two players can start another hand.</p>
+            <a class="cta" routerLink="/setup">Start a new game</a>
+          </div>
+        }
+      </section>
+
+      <aside class="side-col" aria-label="Hand details">
+        <section class="session-card">
+          <h2>Session</h2>
+          <dl>
+            <div>
+              <dt>Your stack</dt>
+              <dd>{{ (store.humanPlayer()?.stack ?? 0).toLocaleString('en-US') }}</dd>
+            </div>
+            <div>
+              <dt>Players left</dt>
+              <dd>{{ state.players.length }}</dd>
+            </div>
+            <div>
+              <dt>Phase</dt>
+              <dd>{{ phaseLabel() }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <app-hand-history [entries]="state.handHistory" />
+      </aside>
+    </div>
+  } @else {
+    <section class="empty">
+      <h1>No game in progress</h1>
+      <p>Set up a table to start a hand.</p>
+      <a class="cta" routerLink="/setup">Set up a game</a>
+    </section>
+  }
+</main>

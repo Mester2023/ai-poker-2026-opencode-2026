@@ -1,1 +1,29 @@
-HELLO WORLD
+<div class="app-shell">
+  <header class="app-header">
+    <a class="brand" routerLink="/" aria-label="Texas Hold'em home">
+      <span class="brand-mark" aria-hidden="true">♠</span>
+      <span class="brand-text">
+        Riverstone
+        <span>Hold'em</span>
+      </span>
+    </a>
+
+    <nav class="app-nav" aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/setup" routerLinkActive="active">New game</a>
+      @if (store.hasSavedGame()) {
+        <a routerLink="/table" routerLinkActive="active">Table</a>
+      }
+      <a routerLink="/rules" routerLinkActive="active">Rules</a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <router-outlet />
+  </main>
+
+  <footer class="app-footer">
+    <span>Play-money Texas Hold'em · 2–9 players</span>
+    <span>Progress is saved for this browser tab.</span>
+  </footer>
+</div>

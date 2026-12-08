@@ -1,0 +1,47 @@
+<article
+  class="seat"
+  [class.seat--active]="isActive()"
+  [class.seat--folded]="player().folded"
+  [class.seat--winner]="isWinner()"
+  [class.seat--human]="isHuman()"
+  [attr.aria-label]="player().name + ', ' + chips(player().stack) + ' chips'"
+>
+  <header class="seat__head">
+    <span class="seat__name">
+      {{ player().name }}
+      @if (isHuman()) {
+        <span class="you">you</span>
+      }
+    </span>
+    <span class="seat__stack">{{ chips(player().stack) }}</span>
+  </header>
+
+  <div class="seat__cards">
+    @for (holeCard of player().holeCards; track $index) {
+      <app-card [card]="holeCard" [faceDown]="!revealCards()" size="sm" />
+    }
+    @if (player().holeCards.length === 0) {
+      <span class="seat__empty" aria-hidden="true">·</span>
+    }
+  </div>
+
+  <footer class="seat__foot">
+    <div class="badges">
+      @if (isDealer()) {
+        <span class="badge badge--dealer" title="Dealer button">D</span>
+      }
+      @if (isSmallBlind()) {
+        <span class="badge" title="Small blind">SB</span>
+      }
+      @if (isBigBlind()) {
+        <span class="badge" title="Big blind">BB</span>
+      }
+      @if (stateLabel(); as label) {
+        <span class="badge badge--state">{{ label }}</span>
+      }
+    </div>
+    @if (player().betThisRound > 0) {
+      <span class="seat__bet" title="Bet this round">{{ chips(player().betThisRound) }}</span>
+    }
+  </footer>
+</article>
